@@ -71,7 +71,7 @@ export const Loader: React.FC = () => {
           left: 0,
           width: `${progress}%`,
           height: "3px",
-          background: "linear-gradient(90deg, #6BAF45 0%, #A5D66C 100%)",
+          background: "var(--brand-accent)",
           transition: "width 0.08s ease-out",
         }}
       />
@@ -84,7 +84,7 @@ export const Loader: React.FC = () => {
       {/* Minimal Digital Counter */}
       <div
         style={{
-          fontFamily: "'JetBrains Mono', monospace",
+          fontFamily: "var(--font-body)",
           fontSize: "32px",
           fontWeight: 500,
           color: "var(--text-heading)",
@@ -106,7 +106,7 @@ export const Loader: React.FC = () => {
           color: "#475569",
           letterSpacing: "0.15em",
           textTransform: "uppercase",
-          fontFamily: "'JetBrains Mono', monospace",
+          fontFamily: "var(--font-body)",
         }}
       >
         Iniciando ambiente

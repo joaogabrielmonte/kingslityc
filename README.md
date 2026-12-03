@@ -7,8 +7,8 @@ Plataforma Web e Servidor API Node.js para a **KINGSLITYC** (Desenvolvimento de 
 ## 🛠️ Arquitetura do Projeto Node.js
 
 - **Backend Node.js / Express**: `server.js` (API REST e Servidor de arquivos estáticos)
-- **Frontend React / TypeScript**: `src/` (Vite, Lucide Icons, Design System Dark Blue & Black)
-- **Design System Skills**: Integrado com as skills `emil-kowalski-design`, `impeccable-design` e `taste` em `.agents/skills/`.
+- **Frontend React / TypeScript**: `src/` (Vite, Lucide Icons, identidade oficial esmeralda e grafite)
+- **Design system**: tokens oficiais em `src/styles/brand.css`, base em `theme.css` e estilos de navegação, cenas, soluções e contato em arquivos próprios.
 
 ---
 
@@ -43,14 +43,29 @@ Gera os arquivos otimizados na pasta `dist/` para servir pelo Node.js.
 | Método | Rota | Descrição |
 | --- | --- | --- |
 | `GET` | `/api/health` | Status e saúde do servidor Node.js |
-| `GET` | `/api/protheus/routines` | Lista de rotinas Protheus e trechos AdvPL |
-| `POST` | `/api/quote` | Recebe simulações de orçamento de projetos |
 | `POST` | `/api/contact` | Recebe mensagens de contato técnico |
 
 ---
 
 ## 🎨 Cores e Identidade Visual
-- **Azul Escuro / Navy**: `#0B1326`
-- **Preto Profundo**: `#05070D`
-- **Azul Safira / Cyan**: `#0066FF` / `#38BDF8`
-- **Logo**: Monograma **"K"** estilizado em SVG vetorial.
+
+Fonte oficial: `../KINGSLITYC_Brand_Kit_v1/LEIA-ME.md`. Os tokens originais estão em `src/styles/brand.css`; `theme.css` os aplica à estrutura existente.
+
+- **Grafite**: `#111827`.
+- **Esmeralda**: `#10B981`; verde escuro: `#059669`.
+- **Superfícies**: `#FFFFFF`, `#F8FAFC`; bordas: `#E5E7EB`.
+- **Tipografia**: Manrope nos títulos e Inter nos textos e controles, carregadas com `display=swap`.
+- **Texto de destaque**: `--text-accent` usa verde mais escuro (`#047857`) para manter contraste em textos pequenos.
+- **Logotipo**: SVG vetorial oficial em `public/brand/logo.svg`; símbolo em `public/brand/symbol.svg`.
+- **Ícones do navegador**: arquivos oficiais do kit, com manifest.
+
+As cinco rotas, os seis projetos descritos e a integração de contato foram preservados. As representações de arquitetura são SVGs conceituais, identificados como ilustrações; não são capturas de produtos.
+
+## Revisão visual premium
+
+- A homepage apresenta uma composição ampla, narrativa editorial, apresentações distintas de soluções e portfólio com detalhes expansíveis.
+- Cada página interna tem direção própria; o contato prioriza o formulário no celular.
+- Scroll nativo, conteúdo visível por padrão, suporte a movimento reduzido e metadados por rota.
+- Capturas atuais e comparação anterior: `../revisao-visual/2026-11-19-premium/index.html`.
+- Verificação de tipos: `node node_modules/typescript/bin/tsc --noEmit --jsx react-jsx --moduleResolution bundler --module esnext --target es2020 --lib "dom,es2020" --esModuleInterop --skipLibCheck src/main.tsx`.
+- Não há scripts de lint ou testes automatizados definidos no pacote.

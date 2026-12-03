@@ -1,0 +1,66 @@
+/* Cardless editorial surfaces and linear signals. No device render or diagram. */
+.hardware-page .hardware-hero {
+  position: relative;
+  isolation: isolate;
+  background: #f8fafc;
+  padding: 54px 0 36px;
+  overflow: clip;
+}
+.hardware-page .hardware-hero-layout {
+  grid-template-columns: minmax(0, .93fr) minmax(0, 1.07fr);
+  min-height: 550px;
+  gap: 36px;
+  align-items: center;
+}
+.hardware-page .hardware-hero-copy { position: relative; z-index: 1; }
+.hardware-page .hardware-hero-copy .eyebrow { color: var(--text-accent); font-size: 10px; letter-spacing: .1em; }
+.hardware-page .hardware-hero-copy .display-title {
+  font-size: clamp(46px, 4.8vw, 70px);
+  line-height: 1.07;
+  margin-bottom: 26px;
+  letter-spacing: -.06em;
+}
+.hardware-page .hardware-hero-copy .display-title span { color: #64716b; }
+.hardware-page .hardware-hero-copy .lead { max-width: 450px; font-size: 18px; line-height: 1.65; }
+.hardware-page .hardware-hero-scene { position: relative; align-self: center; min-width: 0; }
+.hardware-page .hardware-material-note { display: flex; align-items: center; gap: 12px; padding-top: 24px; margin-top: 22px; border-top: 1px solid var(--border); }
+.hardware-material-note .material-note-line { width: 40px; height: 1px; background: var(--brand-accent-hover); flex-shrink: 0; }
+.hardware-material-note p { color: var(--text-secondary); font-size: 12px; line-height: 1.5; }
+.hardware-material-note strong { color: var(--brand-primary); font-weight: 500; }
+
+.engineering-surface { position: relative; margin: 0 -24px 0 -12px; color: var(--brand-primary); }
+.engineering-surface > svg { display: block; width: 100%; height: auto; overflow: hidden; }
+.engineering-surface figcaption { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 0 20px; margin-top: 4px; }
+.engineering-surface figcaption span { font-family: var(--font-display); font-size: 12px; font-weight: 500; letter-spacing: -.02em; }
+.engineering-surface figcaption small { color: var(--text-secondary); font-size: 10px; }
+.material-micro-label { fill: #53665B; font-family: var(--font-body); font-size: 9px; font-weight: 500; letter-spacing: 1.5px; }
+.material-micro-label-muted { fill: #7A8D80; font-size: 8px; }
+.material-signal { stroke-dasharray: 58 1000; stroke-dashoffset: 1030; animation: materialSignal 11s linear infinite; animation-play-state: paused; }
+.engineering-surface[data-active="true"] .material-signal { animation-play-state: running; }
+@keyframes materialSignal { to { stroke-dashoffset: 0; } }
+
+@media (max-width: 1023px) {
+  .hardware-page .hardware-hero-layout { min-height: 480px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; }
+  .hardware-page .hardware-hero-copy .display-title { font-size: clamp(40px, 4.8vw, 54px); }
+  .engineering-surface { margin: 0 -18px 0 -8px; }
+  .engineering-surface figcaption { padding: 0 12px; flex-direction: column; align-items: flex-start; gap: 3px; }
+}
+@media (max-width: 767px) {
+  .hardware-page .hardware-hero { padding: 40px 0 28px; }
+  .hardware-page .hardware-hero-layout { grid-template-columns: minmax(0, 1fr); min-height: auto; gap: 24px; }
+  .hardware-page .hardware-hero-copy .display-title { font-size: clamp(38px, 10vw, 52px); line-height: 1.09; margin-bottom: 22px; }
+  .hardware-page .hardware-hero-copy .lead { font-size: 16px; max-width: 440px; margin-bottom: 24px; }
+  .hardware-page .hardware-hero-scene { width: 100%; }
+  .engineering-surface { margin: 0 -8px; }
+  .engineering-surface figcaption { padding: 0 10px; margin-top: 4px; flex-direction: row; gap: 16px; }
+  .engineering-surface figcaption span { font-size: 11px; }
+  .engineering-surface figcaption small { font-size: 9px; max-width: 140px; text-align: right; }
+  .material-micro-label { font-size: 10px; }
+  .material-micro-label-muted { font-size: 9px; }
+  .hardware-page .hardware-material-note { margin-top: 24px; padding-top: 20px; gap: 10px; }
+  .hardware-material-note p { font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .material-signal { animation: none; stroke-dasharray: none; opacity: .35; }
+}
+

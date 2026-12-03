@@ -211,7 +211,7 @@ export const Scroll3DLogo: React.FC = () => {
                 width: "100%",
                 height: "100%",
                 objectFit: "contain",
-                filter: "drop-shadow(0 30px 60px rgba(107, 175, 69, 0.35))",
+                filter: "drop-shadow(0 30px 60px rgba(var(--brand-accent-rgb), 0.35))",
               }}
             />
             <img
@@ -225,7 +225,7 @@ export const Scroll3DLogo: React.FC = () => {
                 height: "100%",
                 objectFit: "contain",
                 opacity: blend,
-                filter: "drop-shadow(0 30px 60px rgba(107, 175, 69, 0.35))",
+                filter: "drop-shadow(0 30px 60px rgba(var(--brand-accent-rgb), 0.35))",
               }}
             />
           </div>

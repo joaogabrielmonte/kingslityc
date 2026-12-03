@@ -124,7 +124,7 @@ Return`,
           style={{
             padding: "0",
             overflow: "hidden",
-            border: "1px solid rgba(107, 175, 69, 0.25)",
+            border: "1px solid rgba(var(--brand-accent-rgb), 0.25)",
           }}
         >
           {/* Module Selector Bar */}
@@ -145,11 +145,11 @@ Return`,
                 style={{
                   background:
                     selectedModule === mod.id
-                      ? "rgba(107, 175, 69, 0.25)"
+                      ? "rgba(var(--brand-accent-rgb), 0.25)"
                       : "transparent",
                   border:
                     selectedModule === mod.id
-                      ? "1px solid rgba(165, 214, 108, 0.4)"
+                      ? "1px solid rgba(var(--brand-accent-rgb), 0.4)"
                       : "1px solid transparent",
                   color: selectedModule === mod.id ? "var(--text-heading)" : "var(--text-body)",
                   padding: "10px 20px",
@@ -176,7 +176,7 @@ Return`,
           <div
             style={{
               display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(340px, 1fr))",
+              gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 340px), 1fr))",
               padding: "24px",
               gap: "24px",
             }}
@@ -229,8 +229,8 @@ Return`,
                 style={{
                   padding: "16px",
                   borderRadius: "12px",
-                  background: "rgba(107, 175, 69, 0.1)",
-                  border: "1px solid rgba(107, 175, 69, 0.2)",
+                  background: "rgba(var(--brand-accent-rgb), 0.1)",
+                  border: "1px solid rgba(var(--brand-accent-rgb), 0.2)",
                   fontSize: "13px",
                   color: "var(--text-body)",
                 }}
@@ -268,7 +268,7 @@ Return`,
                   borderBottom: "1px solid rgba(255, 255, 255, 0.08)",
                   fontSize: "12px",
                   color: "var(--text-muted)",
-                  fontFamily: "'JetBrains Mono', monospace",
+                  fontFamily: "var(--font-body)",
                 }}
               >
                 <span>kl_rotina_{selectedModule}.prw</span>

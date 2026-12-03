@@ -43,7 +43,7 @@ export const HardwareShowcase: React.FC = () => {
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
+            gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 320px), 1fr))",
             gap: "24px",
           }}
         >
@@ -90,7 +90,7 @@ export const HardwareShowcase: React.FC = () => {
             >
               <div
                 style={{
-                  background: "rgba(107, 175, 69, 0.15)",
+                  background: "rgba(var(--brand-accent-rgb), 0.15)",
                   padding: "12px",
                   borderRadius: "12px",
                   color: "var(--accent-sapphire)",

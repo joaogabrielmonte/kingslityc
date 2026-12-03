@@ -1,287 +1,186 @@
 import React from "react";
-import {
-  Building2,
-  CheckCircle2,
-  TrendingUp,
-  Cpu,
-  Server,
-  Layers,
-  ArrowUpRight,
-  Zap,
-  Monitor,
-  HeartPulse,
-  FileText,
-} from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import { Link } from "react-router-dom";
+import { projects } from "../data/projects";
 
-export const CasesSucesso: React.FC = () => {
-  const cases = [
-    {
-      title: "Ponto Eletrônico Multi-tenant",
-      client: "Plataforma SaaS Própria",
-      metric: "Múltiplas Empresas, 1 Sistema",
-      category: "Sistema Multi-tenant",
-      icon: Building2,
-      description:
-        "Plataforma de controle de ponto que atende várias empresas de forma isolada e segura na mesma infraestrutura, com gestão de jornada, relatórios e conformidade trabalhista.",
-      results: [
-        "Isolamento completo de dados por empresa",
-        "Registro de ponto em tempo real",
-        "Relatórios e exportação para folha de pagamento",
-      ],
-    },
-    {
-      title: "Sistema de Convites & Check-in de Eventos",
-      client: "Gestão de Eventos",
-      metric: "Bipagem em Tempo Real",
-      category: "Sistemas sob Demanda",
-      icon: Zap,
-      description:
-        "Plataforma para cadastro de convidados, envio automatizado de convites e controle de entrada com bipagem (check-in) no dia do evento.",
-      results: [
-        "Envio automático de convites digitais",
-        "Check-in por leitura de código na entrada",
-        "Painel de acompanhamento em tempo real",
-      ],
-    },
-    {
-      title: "Mini ERP Sob Medida",
-      client: "Gestão Empresarial",
-      metric: "Processos Unificados",
-      category: "Sistemas de Gestão",
-      icon: Layers,
-      description:
-        "Sistema de gestão compacto e sob medida — cadastros, estoque, financeiro e relatórios — construído de acordo com a rotina real da empresa, sem módulos que ela não usa.",
-      results: [
-        "Módulos sob medida para a operação do cliente",
-        "Cadastros, estoque e financeiro integrados",
-        "Relatórios gerenciais em tempo real",
-      ],
-    },
-    {
-      title: "Telas & Painéis sob Medida",
-      client: "Interfaces Corporativas",
-      metric: "Sob Medida pra Cada Operação",
-      category: "UI/UX Corporativo",
-      icon: Monitor,
-      description:
-        "Telas e painéis desenvolvidos conforme a logística e o fluxo de trabalho de cada cliente — de dashboards operacionais a interfaces conectadas a sistemas como o TOTVS Protheus.",
-      results: [
-        "Interface adaptada à operação e logística do cliente",
-        "Integração com sistemas já existentes (ex: Protheus)",
-        "Foco em velocidade e clareza para o usuário final",
-      ],
-    },
-    {
-      title: "Plataforma Multidisciplinar de Saúde & Performance",
-      client: "Nutrição, Fisioterapia & Educação Física",
-      metric: "3 Especialidades, 1 Plataforma",
-      category: "Sistema Multidisciplinar",
-      icon: HeartPulse,
-      description:
-        "Sistema interno para equipes multidisciplinares — nutricionista, fisioterapeuta e educador físico — acompanharem juntos progresso, treinos, performance e dietas de pacientes e atletas.",
-      results: [
-        "Acompanhamento unificado entre nutrição, fisioterapia e educação física",
-        "Registro de treinos, performance e evolução física",
-        "Planos de dieta e progresso integrados num só histórico",
-      ],
-    },
-    {
-      title: "Geração de PDF & Landing Pages sob Demanda",
-      client: "Ferramentas Internas & Marketing",
-      metric: "Documentos & Páginas em Minutos",
-      category: "Ferramentas de Produtividade",
-      icon: FileText,
-      description:
-        "Ferramentas internas para geração automática de documentos em PDF (relatórios, contratos, propostas) e construção rápida de landing pages para campanhas e captação de leads.",
-      results: [
-        "Geração automática de PDFs personalizados",
-        "Landing pages publicadas em minutos, sem depender de dev",
-        "Templates reutilizáveis por campanha ou cliente",
-      ],
-    },
-  ];
-
+function ProjectArtwork({ kind }: { kind: "time" | "event" }) {
   return (
-    <section
-      className="section"
-      style={{
-        backgroundColor: "var(--bg-primary)",
-        borderTop: "1px solid rgba(255, 255, 255, 0.08)",
-      }}
+    <div
+      className={`project-art project-art-${kind}`}
+      role="img"
+      aria-label={
+        kind === "time"
+          ? "Diagrama conceitual de jornadas de trabalho ligadas a uma plataforma multiempresa."
+          : "Diagrama conceitual do convite digital ao check-in de um evento."
+      }
     >
+      <svg viewBox="0 0 500 240" fill="none" aria-hidden="true">
+        {kind === "time" ? (
+          <>
+            <circle cx="250" cy="112" r="67" className="project-art-line" />
+            <circle cx="250" cy="112" r="50" className="project-art-line" />
+            <path d="M250 73V112L276 128" className="project-art-accent" />
+            <path
+              d="M92 112H182M318 112H408M250 180V202"
+              className="project-art-line"
+            />
+            <rect
+              x="48"
+              y="87"
+              width="100"
+              height="50"
+              rx="8"
+              className="project-art-tile"
+            />
+            <rect
+              x="352"
+              y="87"
+              width="100"
+              height="50"
+              rx="8"
+              className="project-art-tile"
+            />
+            <text x="98" y="116" textAnchor="middle">
+              EMPRESAS
+            </text>
+            <text x="402" y="116" textAnchor="middle">
+              JORNADAS
+            </text>
+            <circle cx="166" cy="112" r="3" className="project-art-dot" />
+            <circle cx="335" cy="112" r="3" className="project-art-dot" />
+            <text x="250" y="223" textAnchor="middle">
+              UMA PLATAFORMA. OPERAÇÕES INDEPENDENTES.
+            </text>
+          </>
+        ) : (
+          <>
+            <path d="M126 112H378" className="project-art-line" />
+            <rect
+              x="50"
+              y="62"
+              width="122"
+              height="100"
+              rx="12"
+              className="project-art-tile"
+            />
+            <path
+              d="m79 86 32 25 32-25M79 86H143V137H79Z"
+              className="project-art-accent"
+            />
+            <rect
+              x="202"
+              y="78"
+              width="96"
+              height="68"
+              rx="12"
+              className="project-art-tile"
+            />
+            <path d="m235 113 10 10 21-23" className="project-art-accent" />
+            <rect
+              x="328"
+              y="62"
+              width="122"
+              height="100"
+              rx="12"
+              className="project-art-tile"
+            />
+            <path
+              d="M359 84H371V96H359ZM389 84H411V106H389ZM359 114H381V136H359ZM395 120H411V136H395Z"
+              className="project-art-accent"
+            />
+            <text x="111" y="191" textAnchor="middle">
+              CONVITE
+            </text>
+            <text x="250" y="191" textAnchor="middle">
+              ACESSO
+            </text>
+            <text x="389" y="191" textAnchor="middle">
+              CHECK-IN
+            </text>
+          </>
+        )}
+      </svg>
+      <span className="project-art-caption">
+        Representação conceitual do projeto
+      </span>
+    </div>
+  );
+}
+export function CasesSucesso() {
+  return (
+    <section className="section projects-section" id="projetos">
       <div className="container">
-        {/* Section Header */}
-        <div
-          style={{
-            textAlign: "center",
-            maxWidth: "780px",
-            margin: "0 auto 56px auto",
-          }}
-          className="reveal-up"
-        >
-          <span
-            style={{
-              fontSize: "13px",
-              fontWeight: 700,
-              color: "var(--accent-sapphire)",
-              letterSpacing: "0.1em",
-              textTransform: "uppercase",
-              display: "block",
-              marginBottom: "8px",
-            }}
-          >
-            CASES DE SUCESSO & RESULTADOS
-          </span>
-          <h2 className="heading-lg" style={{ marginBottom: "16px" }}>
-            Cases de Sucesso com{" "}
-            <span style={{ color: "var(--accent-sapphire)" }}>Resultados Comprovados</span>
-          </h2>
-          <p style={{ color: "var(--text-body)", fontSize: "17px", lineHeight: "1.6" }}>
-            Soluções projetadas sob o padrão de excelência corporativo —
-            combinando alto impacto visual com engenharia de conversão.
+        <div className="section-top">
+          <div>
+            <p className="eyebrow">DO DESAFIO À SOLUÇÃO</p>
+            <h2 className="section-title">
+              Ideias que
+              <br />
+              ganharam forma.
+            </h2>
+          </div>
+          <p className="body-copy">
+            Diferentes negócios. Diferentes necessidades.
+            <br />O mesmo cuidado em cada construção.
           </p>
         </div>
-
-        {/* High Conversion Bento Cards Grid */}
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(350px, 1fr))",
-            gap: "32px",
-          }}
-        >
-          {cases.map((c, i) => {
-            const Icon = c.icon;
-            return (
-              <div
-                key={i}
-                className="apple-card reveal-up"
-                style={{
-                  display: "flex",
-                  flexDirection: "column",
-                  justifyContent: "space-between",
-                }}
-              >
-                <div>
-                  {/* Top Capsule Header */}
-                  <div
-                    style={{
-                      display: "flex",
-                      justifyContent: "space-between",
-                      alignItems: "center",
-                      marginBottom: "24px",
-                    }}
-                  >
-                    <div
-                      style={{
-                        width: "52px",
-                        height: "52px",
-                        borderRadius: "16px",
-                        background:
-                          "linear-gradient(135deg, rgba(107, 175, 69, 0.25) 0%, rgba(165, 214, 108, 0.1) 100%)",
-                        border: "1px solid rgba(165, 214, 108, 0.4)",
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        color: "var(--accent-sapphire)",
-                        boxShadow: "0 8px 20px rgba(107, 175, 69, 0.2)",
-                      }}
-                    >
-                      <Icon size={26} />
-                    </div>
-
-                    <span
-                      style={{
-                        fontSize: "11px",
-                        fontWeight: 700,
-                        color: "var(--accent-sapphire)",
-                        background: "rgba(165, 214, 108, 0.12)",
-                        padding: "6px 14px",
-                        borderRadius: "9999px",
-                        border: "1px solid rgba(165, 214, 108, 0.3)",
-                        letterSpacing: "0.03em",
-                      }}
-                    >
-                      {c.category}
-                    </span>
+        <div className="featured-projects">
+          {projects.slice(0, 2).map((project, index) => (
+            <article className="featured-project" key={project.title}>
+              <ProjectArtwork kind={index === 0 ? "time" : "event"} />
+              <div className="project-info">
+                <p className="eyebrow">{project.category}</p>
+                <h3>{project.title}</h3>
+                <p>
+                  {index === 0
+                    ? "Controle de jornada para múltiplas empresas. Uma plataforma, com dados separados para cada operação."
+                    : "Do convite digital ao check-in. Cadastro, envio e controle de acesso conectados."}
+                </p>
+                <details className="project-details">
+                  <summary>
+                    Conheça a solução <span aria-hidden="true">+</span>
+                  </summary>
+                  <div>
+                    <p>{project.description}</p>
+                    <ul>
+                      {project.results.map((result) => (
+                        <li key={result}>{result}</li>
+                      ))}
+                    </ul>
                   </div>
-
-                  {/* Client Subtitle */}
-                  <span
-                    style={{
-                      fontSize: "11px",
-                      color: "var(--text-muted)",
-                      textTransform: "uppercase",
-                      letterSpacing: "0.1em",
-                      fontWeight: 700,
-                    }}
-                  >
-                    {c.client}
-                  </span>
-
-                  {/* Title */}
-                  <h3
-                    className="heading-md"
-                    style={{
-                      marginTop: "6px",
-                      marginBottom: "14px",
-                      color: "var(--text-heading)",
-                      fontSize: "21px",
-                    }}
-                  >
-                    {c.title}
-                  </h3>
-
-                  {/* Description */}
-                  <p
-                    style={{
-                      color: "var(--text-body)",
-                      fontSize: "14px",
-                      lineHeight: "1.65",
-                      marginBottom: "20px",
-                    }}
-                  >
-                    {c.description}
-                  </p>
-
-                  {/* High Impact Metric Badge */}
-                  <div className="metric-chip">
-                    <TrendingUp size={20} color="var(--accent-sapphire)" />
-                    <span className="metric-number">{c.metric}</span>
-                  </div>
-
-                  {/* Feature Check List */}
-                  <ul
-                    style={{
-                      listStyle: "none",
-                      display: "flex",
-                      flexDirection: "column",
-                      gap: "10px",
-                      marginTop: "20px",
-                    }}
-                  >
-                    {c.results.map((res, rIdx) => (
-                      <li
-                        key={rIdx}
-                        style={{
-                          display: "flex",
-                          alignItems: "center",
-                          gap: "10px",
-                          fontSize: "13px",
-                          color: "var(--text-body)",
-                        }}
-                      >
-                        <span>{res}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                </details>
               </div>
-            );
-          })}
+            </article>
+          ))}
         </div>
+        <div className="other-projects">
+          <span className="other-projects-label">
+            OUTRAS FORMAS DE TRANSFORMAR.
+          </span>
+          {projects.slice(2).map((project) => (
+            <details className="project-row" key={project.title}>
+              <summary>
+                <span>{project.title}</span>
+                <span className="project-category">{project.category}</span>
+                <span className="project-expand" aria-hidden="true">
+                  +
+                </span>
+              </summary>
+              <div>
+                <p>{project.description}</p>
+                <ul>
+                  {project.results.map((result) => (
+                    <li key={result}>{result}</li>
+                  ))}
+                </ul>
+              </div>
+            </details>
+          ))}
+        </div>
+        <Link className="text-link projects-contact" to="/contato">
+          O próximo projeto pode ser o seu <ArrowUpRight size={17} />
+        </Link>
       </div>
     </section>
   );
-};
-
+}

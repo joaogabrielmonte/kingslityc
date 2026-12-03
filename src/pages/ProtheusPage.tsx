@@ -1,240 +1,143 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import {
-  Server,
-  CheckCircle2,
-  ArrowRight,
-  Code,
-  ShieldAlert,
-  Cpu,
-  Database,
-  Workflow,
-} from "lucide-react";
-import { useScrollReveal } from "../utils/useScrollReveal";
+import { ArrowUpRight, Plus } from "lucide-react";
+import { ProtheusFlowArtwork } from "../components/ProtheusFlowArtwork";
+import { ProjectCTA } from "../components/ProjectCTA";
+import "../styles/solutions.css";
+import "../styles/protheus-visual.css";
 
-export const ProtheusPage: React.FC = () => {
-  useScrollReveal();
+const modules = [
+  {
+    title: "Faturamento e vendas",
+    subtitle: "Processos e regras do seu negócio.",
+    description:
+      "Customização de rotinas, regras de validação e relatórios para acompanhar a operação comercial.",
+    items: [
+      "Pedidos de venda",
+      "Validação de regras de negócio",
+      "Relatórios operacionais e gerenciais",
+    ],
+  },
+  {
+    title: "Estoque e operação",
+    subtitle: "Informação conectada ao movimento.",
+    description:
+      "Integrações para ligar a operação de estoque a coletores WMS, aplicações externas e interfaces sob medida.",
+    items: [
+      "Movimentações e inventário",
+      "Integração com coletores WMS",
+      "Conexão com aplicações da empresa",
+    ],
+  },
+  {
+    title: "Financeiro e gestão",
+    subtitle: "Menos tarefas isoladas. Mais visão.",
+    description:
+      "Desenvolvimento e otimização de rotinas financeiras, conciliação e troca de informações entre sistemas.",
+    items: [
+      "Contas a pagar e a receber",
+      "Conciliação e arquivos CNAB",
+      "Dados para acompanhamento gerencial",
+    ],
+  },
+];
 
+export function ProtheusPage() {
   return (
-    <div className="page-transition">
-      {/* Header Banner */}
-      <section
-        style={{
-          padding: "80px 0 60px 0",
-          backgroundColor: "var(--bg-primary)",
-          borderBottom: "1px solid rgba(107, 175, 69, 0.15)",
-        }}
-      >
+    <div className="solution-page protheus-page protheus-visual-page page-transition">
+      <section className="connectivity-hero">
+        <div className="connectivity-hero-art"><ProtheusFlowArtwork /></div>
         <div className="container">
-          <span
-            style={{
-              fontSize: "13px",
-              fontWeight: 700,
-              color: "var(--accent-sapphire)",
-              letterSpacing: "0.1em",
-              textTransform: "uppercase",
-              display: "block",
-              marginBottom: "8px",
-            }}
-          >
-            CONSULTORIA & DESENVOLVIMENTO ERP
-          </span>
-          <h1 className="heading-xl reveal-up" style={{ marginBottom: "20px" }}>
-            Desenvolvimento{" "}
-            <span style={{ color: "var(--accent-sapphire)" }}>TOTVS Protheus</span>
-          </h1>
-          <p
-            className="reveal-up delay-1"
-            style={{
-              fontSize: "18px",
-              color: "var(--text-body)",
-              maxWidth: "760px",
-              lineHeight: "1.6",
-            }}
-          >
-            Soluções completas de consultoria, desenvolvimento e otimização para
-            o ERP TOTVS Protheus — adaptando os fluxos operacionais às
-            necessidades estratégicas do seu negócio.
+          <div className="connectivity-hero-main">
+            <div className="connectivity-hero-copy">
+              <span className="eyebrow">ENGENHARIA KINGSLITYC · TOTVS PROTHEUS</span>
+              <h1>Seu ERP.<br /><span>Mais conectado.</span></h1>
+              <p className="lead">Aproximamos o Protheus do jeito que sua empresa trabalha. Com integrações, rotinas e interfaces feitas para a sua operação.</p>
+              <Link to="/contato" className="btn btn-primary">Converse sobre seu ambiente <ArrowUpRight size={17} /></Link>
+            </div>
+          </div>
+          <div className="connectivity-hero-baseline">
+            <div><strong>AdvPL / TL++</strong><span>APIs REST</span><span>Dados conectados</span></div>
+            <p>Desenvolvimento KINGSLITYC para ambientes TOTVS Protheus.</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="protheus-bridge">
+        <div className="container">
+          <div className="protheus-bridge-heading">
+            <div><p className="eyebrow">SEU ECOSSISTEMA, EM CONJUNTO</p><h2 className="section-title">Os sistemas conversam.<br />O negócio avança.</h2></div>
+            <p className="body-copy">A informação ganha valor quando chega aonde precisa. Conectamos o ERP às aplicações que fazem parte da sua rotina, com menos etapas manuais e mais continuidade entre processos.</p>
+          </div>
+          <ul className="protheus-integration-list">
+            <li><span>01</span><h3>Operação conectada.</h3><p>E-commerce, CRM e WMS em comunicação com o ambiente Protheus e as rotinas da sua empresa.</p></li>
+            <li><span>02</span><h3>Regras respeitadas.</h3><p>APIs, pontos de entrada e customizações desenvolvidos para as particularidades de cada processo.</p></li>
+            <li><span>03</span><h3>Informação em movimento.</h3><p>Dados disponíveis para relatórios, interfaces e decisões que fazem parte da operação.</p></li>
+          </ul>
+        </div>
+      </section>
+
+      <section className="protheus-modules-section">
+        <div className="container protheus-modules-layout">
+          <div>
+            <span className="eyebrow">ONDE PODEMOS ATUAR</span>
+            <h2 className="section-title">
+              A evolução acontece
+              <br />
+              na sua operação.
+            </h2>
+            <p className="body-copy">
+              Customizações, pontos de entrada, relatórios e integrações para os
+              processos que sua equipe precisa melhorar.
+            </p>
+          </div>
+          <div className="protheus-modules">
+            {modules.map((module, index) => (
+              <details
+                key={module.title}
+                className="protheus-module"
+                open={index === 0}
+              >
+                <summary>
+                  <span className="module-index">0{index + 1}</span>
+                  <span>
+                    <strong>{module.title}</strong>
+                    <small>{module.subtitle}</small>
+                  </span>
+                  <Plus size={20} aria-hidden="true" />
+                </summary>
+                <div className="module-description">
+                  <p>{module.description}</p>
+                  <ul>
+                    {module.items.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section className="protheus-performance">
+        <div className="container">
+          <p className="eyebrow">DESEMPENHO TAMBÉM É EXPERIÊNCIA</p>
+          <h2>
+            Rotinas mais organizadas.
+            <br />
+            Uma base pronta para evoluir.
+          </h2>
+          <p>
+            Analisamos rotinas críticas e bancos de dados para identificar
+            lentidões, organizar o fluxo de informações e planejar melhorias no
+            ambiente.
           </p>
+          <Link to="/contato" className="text-link">
+            Vamos avaliar sua demanda <ArrowUpRight size={17} />
+          </Link>
         </div>
       </section>
-
-      {/* Main Capabilities Grid */}
-      <section className="section">
-        <div className="container">
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(340px, 1fr))",
-              gap: "32px",
-              marginBottom: "64px",
-            }}
-          >
-            <div className="apple-card reveal-up delay-1">
-              <div style={{ color: "var(--accent-sapphire)", marginBottom: "16px" }}>
-                <Server size={32} />
-              </div>
-              <h3 className="heading-md" style={{ marginBottom: "12px" }}>
-                Customizações de Processos & Módulos
-              </h3>
-              <p
-                style={{
-                  color: "var(--text-body)",
-                  fontSize: "14px",
-                  lineHeight: "1.6",
-                  marginBottom: "16px",
-                }}
-              >
-                Desenvolvimento de regras de negócio exclusivas para os módulos
-                de Faturamento, Estoque, Financeiro, Compras e Contabilidade.
-              </p>
-              <ul
-                style={{
-                  listStyle: "none",
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: "8px",
-                  fontSize: "13px",
-                  color: "var(--text-label)",
-                }}
-              >
-                <li
-                  style={{ display: "flex", alignItems: "center", gap: "8px" }}
-                >
-                  <CheckCircle2 size={14} color="var(--accent-sapphire)" /> Regras
-                  automatizadas de validação
-                </li>
-                <li
-                  style={{ display: "flex", alignItems: "center", gap: "8px" }}
-                >
-                  <CheckCircle2 size={14} color="var(--accent-sapphire)" /> Relatórios
-                  operacionais e gerenciais
-                </li>
-              </ul>
-            </div>
-
-            <div className="apple-card reveal-up delay-2">
-              <div style={{ color: "var(--accent-sapphire)", marginBottom: "16px" }}>
-                <Workflow size={32} />
-              </div>
-              <h3 className="heading-md" style={{ marginBottom: "12px" }}>
-                Integrações REST & Conexão de Sistemas
-              </h3>
-              <p
-                style={{
-                  color: "var(--text-body)",
-                  fontSize: "14px",
-                  lineHeight: "1.6",
-                  marginBottom: "16px",
-                }}
-              >
-                Conexão bidirecional entre o ERP Protheus e plataformas externas
-                de E-commerce, coletores WMS, CRMs e aplicações sob encomenda.
-              </p>
-              <ul
-                style={{
-                  listStyle: "none",
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: "8px",
-                  fontSize: "13px",
-                  color: "var(--text-label)",
-                }}
-              >
-                <li
-                  style={{ display: "flex", alignItems: "center", gap: "8px" }}
-                >
-                  <CheckCircle2 size={14} color="var(--accent-sapphire)" /> WebServices de alta
-                  performance
-                </li>
-                <li
-                  style={{ display: "flex", alignItems: "center", gap: "8px" }}
-                >
-                  <CheckCircle2 size={14} color="var(--accent-sapphire)" /> Sincronização
-                  automática em tempo real
-                </li>
-              </ul>
-            </div>
-
-            <div className="apple-card reveal-up delay-3">
-              <div style={{ color: "var(--accent-sapphire)", marginBottom: "16px" }}>
-                <Database size={32} />
-              </div>
-              <h3 className="heading-md" style={{ marginBottom: "12px" }}>
-                Otimização de Desempenho & Banco de Dados
-              </h3>
-              <p
-                style={{
-                  color: "var(--text-body)",
-                  fontSize: "14px",
-                  lineHeight: "1.6",
-                  marginBottom: "16px",
-                }}
-              >
-                Análise e eliminação de lentidões em rotinas críticas de
-                faturamento e fechamento financeiro, garantindo alta velocidade
-                operacional.
-              </p>
-              <ul
-                style={{
-                  listStyle: "none",
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: "8px",
-                  fontSize: "13px",
-                  color: "var(--text-label)",
-                }}
-              >
-                <li
-                  style={{ display: "flex", alignItems: "center", gap: "8px" }}
-                >
-                  <CheckCircle2 size={14} color="var(--accent-sapphire)" /> Conciliação CNAB e
-                  tributária
-                </li>
-                <li
-                  style={{ display: "flex", alignItems: "center", gap: "8px" }}
-                >
-                  <CheckCircle2 size={14} color="var(--accent-sapphire)" /> Boas práticas de
-                  governança de dados
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          {/* Banner */}
-          <div className="apple-card reveal-scale" style={{ padding: "40px" }}>
-            <div
-              style={{
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "center",
-                flexWrap: "wrap",
-                gap: "24px",
-              }}
-            >
-              <div>
-                <h3 className="heading-md" style={{ marginBottom: "8px" }}>
-                  Procurando Consultoria para seu ERP Protheus?
-                </h3>
-                <p
-                  style={{
-                    color: "var(--text-body)",
-                    fontSize: "15px",
-                    maxWidth: "640px",
-                  }}
-                >
-                  Fale com nossos engenheiros para diagnosticar melhorias e
-                  implementar novos módulos ou integrações no seu ambiente.
-                </p>
-              </div>
-              <Link to="/contato" className="btn btn-primary">
-                Agendar Reunião Técnica
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+      <ProjectCTA />
     </div>
   );
-};
-
+}

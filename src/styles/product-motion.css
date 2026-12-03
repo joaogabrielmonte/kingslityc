@@ -1,0 +1,144 @@
+.product-stage-cue,
+.product-lid-back {
+  display: none;
+}
+
+.product-stage {
+  overflow-anchor: none;
+}
+
+.product-stage-frame {
+  --depth-ratio: 0.37523;
+  --perspective-ratio: 3.13;
+  --closed-slope: 0.238;
+  --open-slope: 0.104;
+  --notebook-rise: -20cqw;
+  --notebook-offset: calc(var(--notebook-rise) * var(--notebook-approach, 0));
+  aspect-ratio: 1.91;
+  max-width: min(1100px, calc((100svh - 126px) * 1.91));
+  margin-inline: auto;
+}
+
+.product-stage[data-scroll-active] .product-stage-cue {
+  position: absolute;
+  inset: auto 12px 27%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  color: #3c5752;
+  font-size: 13px;
+  font-weight: 600;
+  opacity: max(0, calc(1 - var(--stage-progress, 0) / 0.22));
+  translate: 0 var(--notebook-offset);
+  pointer-events: none;
+}
+
+.product-stage[data-scroll-active] .product-notebook {
+  --deck-depth: calc(100cqw * var(--depth-ratio));
+  --deck-scale: calc(1 / (1 - var(--depth-ratio) / var(--perspective-ratio)));
+  top: calc(var(--notebook-top, 5.5%) + var(--notebook-offset));
+}
+
+/* Each part projects into the page independently, without a shared 3D layer. */
+.product-stage[data-scroll-active]:not([data-lid-open]) .product-desktop {
+  transform-origin: center bottom;
+  transform: matrix3d(
+    1, 0, 0, 0,
+    0, var(--lid-stretch), 0, var(--lid-perspective),
+    0, 0, 1, 0,
+    0, 0, 0, 1
+  );
+}
+
+.product-stage[data-lid-back] .product-lid-front {
+  display: none;
+}
+
+.product-stage[data-lid-back] .product-lid-back {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid #697178;
+  border-radius: clamp(9px, 1.3cqw, 17px);
+  background: linear-gradient(165deg, #535b62 0%, #373c43 57%, #293036 100%);
+  box-shadow: inset 0 2px #ffffff26, inset 0 -1px #080b1280;
+}
+
+.product-lid-back img {
+  display: block;
+  width: 11%;
+  height: auto;
+  transform: scaleY(-1);
+}
+
+.product-stage[data-scroll-active]:not([data-lid-open]) .shader-canvas {
+  display: none;
+}
+
+.product-stage[data-scroll-active] .product-notebook-base {
+  position: absolute;
+  top: 100%;
+  inset-inline: 6%;
+  height: var(--deck-depth);
+  margin-top: -1px;
+  filter: none;
+  pointer-events: none;
+}
+
+.product-stage[data-scroll-active] .product-notebook-deck {
+  inset: 0;
+  clip-path: none;
+  border-radius: 0 0 9px 9px;
+  transform-origin: center top;
+  transform: matrix3d(
+    1, 0, 0, 0,
+    0, var(--deck-stretch), 0, var(--deck-perspective),
+    0, 0, 1, 0,
+    0, 0, 0, 1
+  );
+}
+
+.product-stage[data-scroll-active] .product-notebook-edge {
+  inset: calc(var(--deck-depth) * var(--deck-stretch) * var(--deck-scale) - 1px) 0 auto;
+  height: clamp(4px, 0.58cqw, 8px);
+  transform: scaleX(var(--deck-scale));
+  box-shadow: inset 0 1px #a8adb5, 0 9px 18px #14282632;
+}
+
+.product-stage[data-scroll-active] .product-phone {
+  --phone-in: var(--phone-reveal, 0);
+  opacity: var(--phone-in);
+  transform: translateY(calc(16px * (1 - var(--phone-in))));
+  pointer-events: none;
+}
+
+@media (max-width: 720px) {
+  .product-stage-frame {
+    --depth-ratio: 0.5625;
+    --perspective-ratio: 5.625;
+    --closed-slope: 0.323;
+    --open-slope: 0.119;
+    --notebook-rise: -12cqw;
+    aspect-ratio: 1.07;
+    max-width: min(490px, calc((100svh - 122px) * 1.07));
+  }
+
+  .product-stage[data-scroll-active] .product-notebook {
+    --notebook-top: 8%;
+  }
+
+  .product-stage[data-scroll-active] .product-stage-cue {
+    inset-block-end: 40%;
+    font-size: 11px;
+  }
+
+  .product-lid-back img {
+    width: 14%;
+  }
+
+  .product-stage[data-scroll-active] .product-notebook-base {
+    inset-inline: 5%;
+  }
+}

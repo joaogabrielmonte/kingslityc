@@ -1,0 +1,164 @@
+/* Original abstract connectivity field; no imported or third-party visual code. */
+.protheus-flow-artwork {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.35;
+  isolation: isolate;
+  overflow: visible;
+  pointer-events: none;
+}
+.protheus-flow-artwork > svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.protheus-energy {
+  stroke-dasharray: 85 915;
+  stroke-dashoffset: 0;
+  animation: protheus-energy-travel 18s linear infinite;
+  animation-play-state: paused;
+}
+.protheus-energy-1 { animation-duration: 22s; animation-delay: -8s; }
+.protheus-energy-2 { animation-duration: 20s; animation-delay: -14s; }
+.protheus-flow-artwork[data-active="true"] .protheus-energy { animation-play-state: running; }
+@keyframes protheus-energy-travel { to { stroke-dashoffset: -1000; } }
+
+.protheus-visual-page .connectivity-hero {
+  position: relative;
+  min-height: 760px;
+  background: #111827;
+  color: #fff;
+  overflow: clip;
+}
+.connectivity-hero > .container { position: relative; z-index: 2; }
+.connectivity-hero-main {
+  min-height: 650px;
+  display: flex;
+  align-items: center;
+  padding-top: 72px;
+  padding-bottom: 76px;
+}
+.connectivity-hero-copy { position: relative; z-index: 2; width: 570px; max-width: 50%; }
+.protheus-visual-page .connectivity-hero-copy .eyebrow {
+  color: #ACB7C7;
+  font-size: 10px;
+  letter-spacing: .15em;
+  line-height: 1.6;
+  margin-bottom: 28px;
+  display: block;
+}
+.protheus-visual-page .connectivity-hero-copy h1 {
+  color: #fff;
+  font-size: clamp(58px, 5.8vw, 84px);
+  font-weight: 500;
+  line-height: 1.045;
+  letter-spacing: -.06em;
+  margin: 0 0 30px;
+}
+.protheus-visual-page .connectivity-hero-copy h1 span { color: #A6B1C0; }
+.connectivity-hero-copy .lead {
+  color: #B9C3D1;
+  font-size: 18px;
+  line-height: 1.75;
+  max-width: 420px;
+  margin-bottom: 32px;
+}
+.connectivity-hero-copy .btn { min-height: 50px; }
+.connectivity-hero-art {
+  position: absolute;
+  inset: 0 -18% 0 auto;
+  width: 82%;
+  max-width: 1260px;
+  display: flex;
+  align-items: center;
+  z-index: 0;
+  opacity: .95;
+}
+.connectivity-hero-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #111827 0, rgba(17, 24, 39, .4) 9%, transparent 32%);
+}
+.connectivity-hero-art .protheus-flow-artwork { width: 100%; transform: translateY(-20px) rotate(-12deg); }
+.connectivity-hero-baseline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 28px;
+  min-height: 100px;
+  padding: 24px 0;
+  border-top: 1px solid rgba(229, 231, 235, .15);
+  font-size: 11px;
+  color: #ACB7C7;
+}
+.connectivity-hero-baseline > div { display: flex; align-items: center; gap: 36px; }
+.connectivity-hero-baseline > p { font-size: 11px; color: #ACB7C7; max-width: 340px; text-align: right; line-height: 1.65; margin: 0; }
+.connectivity-hero-baseline strong { color: #E5E7EB; font-weight: 500; }
+.protheus-bridge { background: #fff; padding: 104px 0 96px; }
+.protheus-bridge-heading { display: grid; grid-template-columns: 1.1fr .9fr; gap: 96px; align-items: end; }
+.protheus-bridge .eyebrow { margin-bottom: 26px; }
+.protheus-bridge-heading .section-title { font-size: clamp(40px, 4.5vw, 62px); line-height: 1.1; letter-spacing: -.05em; margin: 0; }
+.protheus-bridge-heading .body-copy { max-width: 450px; font-size: 17px; line-height: 1.8; }
+.protheus-integration-list {
+  list-style: none;
+  padding: 0;
+  margin: 64px 0 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px;
+  border-top: 1px solid #E5E7EB;
+}
+.protheus-integration-list li { padding-top: 28px; }
+.protheus-integration-list li > span { display: block; color: #64748B; font-size: 11px; line-height: 1.5; margin-bottom: 18px; }
+.protheus-integration-list h3 { font-size: 25px; letter-spacing: -.035em; line-height: 1.2; margin: 0 0 14px; font-weight: 600; }
+.protheus-integration-list p { color: #475569; font-size: 14px; line-height: 1.75; max-width: 330px; margin: 0; }
+
+@media (max-width: 1100px) and (min-width: 768px) {
+  .protheus-visual-page .connectivity-hero { min-height: 690px; }
+  .connectivity-hero-main { min-height: 590px; padding-top: 64px; padding-bottom: 64px; }
+  .connectivity-hero-copy { max-width: 60%; width: 540px; }
+  .protheus-visual-page .connectivity-hero-copy h1 { font-size: clamp(52px, 6.8vw, 72px); }
+  .connectivity-hero-copy .lead { max-width: 370px; font-size: 16px; }
+  .connectivity-hero-art { width: 100%; right: -45%; opacity: .75; }
+  .connectivity-hero-art::after { background: linear-gradient(90deg, #111827 0, transparent 45%); }
+  .connectivity-hero-baseline { gap: 20px; }
+  .connectivity-hero-baseline > div { gap: 20px; }
+  .connectivity-hero-baseline > p { max-width: 240px; font-size: 10px; }
+  .protheus-bridge-heading { gap: 48px; }
+}
+@media (max-width: 767px) {
+  .protheus-visual-page .connectivity-hero { min-height: 0; }
+  .connectivity-hero-main {
+    min-height: 0;
+    padding-top: 46px;
+    padding-bottom: 264px;
+    display: block;
+  }
+  .connectivity-hero-copy { width: auto; max-width: none; }
+  .protheus-visual-page .connectivity-hero-copy .eyebrow { font-size: 9px; margin-bottom: 24px; letter-spacing: .11em; }
+  .protheus-visual-page .connectivity-hero-copy h1 { font-size: clamp(48px, 13vw, 68px); line-height: 1.06; margin-bottom: 24px; letter-spacing: -.055em; }
+  .connectivity-hero-copy .lead { font-size: 16px; line-height: 1.7; max-width: 360px; margin-bottom: 26px; }
+  .connectivity-hero-copy .btn { font-size: 12px; padding-inline: 20px; }
+  .connectivity-hero-art { inset: auto -35% 55px auto; width: 165%; max-width: none; height: 310px; align-items: end; opacity: 1; }
+  .connectivity-hero-art::after { background: linear-gradient(180deg, #111827 0, transparent 36%); }
+  .connectivity-hero-art .protheus-flow-artwork { transform: translateY(18px) rotate(-16deg); }
+  .connectivity-hero-baseline { flex-direction: column; align-items: flex-start; gap: 18px; padding: 22px 0; min-height: 0; }
+  .connectivity-hero-baseline > div { width: 100%; justify-content: space-between; gap: 14px; font-size: 11px; }
+  .connectivity-hero-baseline > p { max-width: 320px; text-align: left; font-size: 10px; }
+  .protheus-bridge { padding: 64px 0 56px; }
+  .protheus-bridge-heading { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .protheus-bridge .eyebrow { margin-bottom: 20px; }
+  .protheus-bridge-heading .section-title { font-size: clamp(33px, 9vw, 45px); }
+  .protheus-bridge-heading .body-copy { font-size: 16px; }
+  .protheus-integration-list { margin-top: 36px; grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .protheus-integration-list li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 0 16px; padding: 24px 0; border-bottom: 1px solid #E5E7EB; }
+  .protheus-integration-list li > span { margin: 3px 0 0; }
+  .protheus-integration-list h3 { margin: 0 0 10px; font-size: 23px; }
+  .protheus-integration-list p { grid-column: 2; font-size: 14px; max-width: none; }
+}
+@media (max-width: 350px) {
+  .connectivity-hero-main { padding-bottom: 228px; }
+  .connectivity-hero-art { height: 270px; bottom: 85px; }
+  .connectivity-hero-baseline > div { font-size: 10px; gap: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .protheus-energy { animation: none; stroke-dasharray: none; opacity: .35; }
+}
+

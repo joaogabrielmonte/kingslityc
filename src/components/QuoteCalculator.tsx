@@ -112,7 +112,7 @@ export const QuoteCalculator: React.FC<QuoteCalculatorProps> = ({
           style={{
             maxWidth: "840px",
             margin: "0 auto",
-            border: "1px solid rgba(107, 175, 69, 0.3)",
+            border: "1px solid rgba(var(--brand-accent-rgb), 0.3)",
           }}
         >
           <form
@@ -136,7 +136,7 @@ export const QuoteCalculator: React.FC<QuoteCalculatorProps> = ({
               <div
                 style={{
                   display: "grid",
-                  gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
+                  gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))",
                   gap: "12px",
                 }}
               >
@@ -146,11 +146,11 @@ export const QuoteCalculator: React.FC<QuoteCalculatorProps> = ({
                   style={{
                     background:
                       serviceType === "protheus"
-                        ? "rgba(107, 175, 69, 0.2)"
+                        ? "rgba(var(--brand-accent-rgb), 0.2)"
                         : "rgba(0, 0, 0, 0.3)",
                     border:
                       serviceType === "protheus"
-                        ? "2px solid #A5D66C"
+                        ? "2px solid var(--brand-accent)"
                         : "1px solid rgba(255, 255, 255, 0.08)",
                     borderRadius: "12px",
                     padding: "16px",
@@ -180,11 +180,11 @@ export const QuoteCalculator: React.FC<QuoteCalculatorProps> = ({
                   style={{
                     background:
                       serviceType === "software"
-                        ? "rgba(107, 175, 69, 0.2)"
+                        ? "rgba(var(--brand-accent-rgb), 0.2)"
                         : "rgba(0, 0, 0, 0.3)",
                     border:
                       serviceType === "software"
-                        ? "2px solid #A5D66C"
+                        ? "2px solid var(--brand-accent)"
                         : "1px solid rgba(255, 255, 255, 0.08)",
                     borderRadius: "12px",
                     padding: "16px",
@@ -214,11 +214,11 @@ export const QuoteCalculator: React.FC<QuoteCalculatorProps> = ({
                   style={{
                     background:
                       serviceType === "hardware"
-                        ? "rgba(107, 175, 69, 0.2)"
+                        ? "rgba(var(--brand-accent-rgb), 0.2)"
                         : "rgba(0, 0, 0, 0.3)",
                     border:
                       serviceType === "hardware"
-                        ? "2px solid #A5D66C"
+                        ? "2px solid var(--brand-accent)"
                         : "1px solid rgba(255, 255, 255, 0.08)",
                     borderRadius: "12px",
                     padding: "16px",
@@ -273,11 +273,11 @@ export const QuoteCalculator: React.FC<QuoteCalculatorProps> = ({
                     style={{
                       background:
                         complexity === comp
-                          ? "rgba(165, 214, 108, 0.15)"
+                          ? "rgba(var(--brand-accent-rgb), 0.15)"
                           : "rgba(0, 0, 0, 0.2)",
                       border:
                         complexity === comp
-                          ? "1px solid #A5D66C"
+                          ? "1px solid var(--brand-accent)"
                           : "1px solid rgba(255, 255, 255, 0.08)",
                       borderRadius: "10px",
                       padding: "12px",
@@ -297,8 +297,8 @@ export const QuoteCalculator: React.FC<QuoteCalculatorProps> = ({
             {/* Estimated Output Box */}
             <div
               style={{
-                background: "rgba(107, 175, 69, 0.08)",
-                border: "1px dashed rgba(107, 175, 69, 0.3)",
+                background: "rgba(var(--brand-accent-rgb), 0.08)",
+                border: "1px dashed rgba(var(--brand-accent-rgb), 0.3)",
                 borderRadius: "12px",
                 padding: "20px",
                 display: "flex",
@@ -359,7 +359,7 @@ export const QuoteCalculator: React.FC<QuoteCalculatorProps> = ({
             <div
               style={{
                 display: "grid",
-                gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
+                gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 240px), 1fr))",
                 gap: "16px",
               }}
             >

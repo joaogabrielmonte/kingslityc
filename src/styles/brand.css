@@ -1,0 +1,30 @@
+/* KINGSLITYC Brand Kit v1.0 */
+:root {
+  --brand-primary: #111827;
+  --brand-accent: #10B981;
+  --brand-accent-hover: #059669;
+  --surface: #FFFFFF;
+  --surface-muted: #F8FAFC;
+  --border: #E5E7EB;
+  --text-primary: #111827;
+  --text-secondary: #475569;
+  --text-inverse: #FFFFFF;
+  --font-display: 'Manrope', 'Inter', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+}
+:root { font-synthesis: none; }
+.btn-primary { background:var(--brand-accent-hover); color:white; border:0; border-radius:12px; padding:14px 24px; font:600 16px/1.4 var(--font-body); }
+.btn-primary:hover { background:#047857; }
